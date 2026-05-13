@@ -1,0 +1,13 @@
+python3 monitor.py
+
+netsh advfirewall firewall add rule name="Allow8000TCP" dir=in action=allow protocol=TCP localport=8000
+
+netsh interface portproxy add v4tov4 listenport=8000 listenaddress=0.0.0.0 connectport=8000 connectaddress=<WSL_IP>
+
+ipconfig
+
+yes > /dev/null
+
+python3 -c "a=['hello'*1000000]*200; input('Press Enter to stop')"
+
+fallocate -l 1G bigfile.test
